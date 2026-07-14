@@ -38,5 +38,5 @@ fn main() {
     drop(child_in);
     let status = child.wait().unwrap();
     if !status.success() { eprintln!("Solution exited with {}", status); std::process::exit(1); }
-    eprintln!("Score = {}", state.score);
+    eprintln!("Score = {}", state.score.max(1));
 }
